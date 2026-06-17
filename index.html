@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step Into Style | BloomShop</title>
+  <meta name="description" content="Discover our latest collection of premium sneakers — comfort, design, and performance in every pair.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background text-foreground antialiased flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="container mx-auto px-4 sm:px-6 py-4">
+      <div class="flex items-center justify-between">
+        
+        <!-- Logo and Nav -->
+        <div class="flex items-center space-x-8 lg:space-x-12">
+          <a class="text-2xl font-bold tracking-tight text-gray-900 hover:text-gray-700 transition-colors" href="index.html" aria-label="BloomShop Home">
+            BLOOM<span class="text-primary">SHOP</span>
+          </a>
+          <nav class="hidden md:flex items-center space-x-1" role="navigation" aria-label="Main navigation">
+            <a href="contact.html" class="relative py-2 px-4 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-all duration-200">
+              Contact
+            </a>
+          </nav>
+        </div>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden lg:flex flex-1 max-w-md mx-8">
+          <form class="relative w-full search-form">
+            <input
+              type="search"
+              placeholder="Search products..."
+              class="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all"
+              aria-label="Search products"
+            />
+            <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400"></i>
+          </form>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center space-x-2 sm:space-x-4">
+          <!-- Mobile Search Trigger -->
+          <button id="mobile-search-button" class="lg:hidden p-2 rounded-full hover:bg-gray-100 transition-colors" aria-label="Search">
+            <i data-lucide="search" class="h-5 w-5 text-gray-700"></i>
+          </button>
+
+          <!-- Mobile Menu Trigger -->
+          <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i id="mobile-menu-icon-open" data-lucide="menu" class="h-6 w-6 text-gray-700"></i>
+            <i id="mobile-menu-icon-close" data-lucide="x" class="h-6 w-6 text-gray-700 hidden"></i>
+          </button>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition-all duration-200 group" aria-label="Shopping cart">
+            <i data-lucide="shopping-cart" class="h-6 w-6 text-gray-700 group-hover:text-gray-900 transition-colors"></i>
+            <span class="cart-badge absolute -top-1 -right-1 bg-primary text-white text-xs font-bold rounded-full min-w-[20px] h-5 flex items-center justify-center px-1 hidden">0</span>
+          </a>
+
+          <!-- Auth (Desktop) -->
+          <div class="hidden sm:flex items-center space-x-2">
+            <button class="auth-button px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors">Sign In</button>
+            <button class="auth-button bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-primary/90 transition-all shadow-sm">Sign Up</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Search Form -->
+      <div id="mobile-search-container" class="lg:hidden mt-4 hidden animate-in slide-in-from-top duration-200">
+        <form class="relative search-form">
+          <input
+            type="search"
+            placeholder="Search products..."
+            class="w-full pl-10 pr-4 py-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+            aria-label="Search products"
+          />
+          <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400"></i>
+        </form>
+      </div>
+
+      <!-- Mobile Menu Nav -->
+      <nav id="mobile-menu" class="md:hidden mt-4 hidden animate-in slide-in-from-top duration-200" aria-label="Mobile navigation">
+        <div class="flex flex-col space-y-3 pb-4 border-b border-gray-200">
+          <a href="contact.html" class="text-sm font-medium py-2 px-3 rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-all">
+            Contact
+          </a>
+        </div>
+        <div class="flex flex-col space-y-3 pt-4 sm:hidden">
+          <button class="auth-button w-full border border-gray-300 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all">
+            Sign In
+          </button>
+          <button class="auth-button w-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium rounded-lg hover:bg-primary/90 transition-all">
+            Sign Up
+          </button>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow bg-background px-4 py-8 sm:py-12 lg:py-16 lg:px-8 min-h-screen">
+    <div class="text-center mx-auto mb-16 space-y-3">
+      <h1 class="text-primary leading-tighter text-4xl font-semibold tracking-tight text-balance lg:leading-[1.1] lg:font-semibold xl:text-5xl xl:tracking-tighter">
+        Step Into Style
+      </h1>
+      <p class="text-foreground text-base max-w-3xl mx-auto text-balance sm:text-lg">
+        Discover our latest collection of premium sneakers — comfort, design, and performance in every pair.
+      </p>
+    </div>
+
+    <!-- Active Search Filter Alert -->
+    <div id="search-filter-info" class="max-w-7xl mx-auto mb-8 hidden flex items-center justify-between bg-muted/50 p-4 rounded-xl border border-border">
+      <span class="text-sm text-muted-foreground">
+        Showing results for "<span id="search-query-value" class="font-semibold text-foreground"></span>"
+      </span>
+      <button id="clear-search" class="text-xs text-primary hover:underline font-medium flex items-center gap-1">
+        <i data-lucide="x" class="h-3.5 w-3.5"></i> Clear Search
+      </button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
+      <!-- Cards rendered dynamically via script -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="no-products-state" class="hidden flex flex-col items-center justify-center py-16 text-center max-w-md mx-auto">
+      <div class="text-6xl mb-4">🔍</div>
+      <h3 class="text-xl font-semibold text-foreground mb-2">No products found</h3>
+      <p class="text-muted-foreground mb-4">Try adjusting your filters or search terms</p>
+      <button id="reset-products-btn" class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm">
+        Reset Search
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-border mt-auto">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Newsletter -->
+      <div class="py-12 border-b border-border">
+        <div class="max-w-2xl mx-auto text-center">
+          <h3 class="text-2xl font-bold text-foreground mb-4">Stay in the loop</h3>
+          <p class="text-muted-foreground mb-6">Subscribe to our newsletter for exclusive offers, new arrivals, and style inspiration.</p>
+          <form class="newsletter-form flex max-w-md mx-auto gap-2">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="flex-1 px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-background"
+              required
+            />
+            <button type="submit" class="bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg flex items-center justify-center transition-all shadow-sm">
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              <span class="sr-only">Subscribe</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+          <div class="lg:col-span-2">
+            <a class="text-2xl font-bold tracking-tight text-gray-900 hover:text-gray-700 transition-colors" href="index.html">
+              BLOOM<span class="text-primary">SHOP</span>
+            </a>
+            <p class="text-muted-foreground mb-6 max-w-sm mt-3">
+              Discover unique products that inspire your lifestyle. Quality craftsmanship meets modern design.
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-sm text-muted-foreground">
+                <i data-lucide="map-pin" class="h-4 w-4 text-primary"></i>
+                <span>123 Fashion Street, Style City, SC 12345</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-muted-foreground">
+                <i data-lucide="phone" class="h-4 w-4 text-primary"></i>
+                <span>+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-muted-foreground">
+                <i data-lucide="mail" class="h-4 w-4 text-primary"></i>
+                <span>hello@bloomshop.com</span>
+              </div>
+            </div>
+            <div class="flex gap-3 mt-6">
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="twitter" class="h-4 w-4"></i></a>
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="github" class="h-4 w-4"></i></a>
+            </div>
+          </div>
+
+          <!-- Col 2 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Shop</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">All Products</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">New Arrivals</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Sale</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Featured</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Customer Care</h4>
+            <ul class="space-y-3">
+              <li><a href="contact.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact Us</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Help Center</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Shipping Info</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Returns & Exchanges</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Company</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">About Us</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Careers</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Press</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 5 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Legal</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Terms & Conditions</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Cookie Policy</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Accessibility</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="py-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>© 2025 BloomShop™. Made with</span>
+            <i data-lucide="heart" class="h-4 w-4 text-red-500 fill-current"></i>
+            <span>All Rights Reserved.</span>
+          </div>
+          <p class="text-sm text-muted-foreground mt-1">Developed by <a href="https://github.com/bloomtpl" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-primary transition-colors">Bloomtpl</a> • Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-primary transition-colors">ThemeWagon</a></p>
+        </div>
+        <div class="flex items-center gap-6 text-sm">
+          <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
+          <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Terms</a>
+          <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Cookies</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const productGrid = document.getElementById("product-grid");
+      const noProductsState = document.getElementById("no-products-state");
+      const searchFilterInfo = document.getElementById("search-filter-info");
+      const searchQueryValue = document.getElementById("search-query-value");
+      const clearSearchBtn = document.getElementById("clear-search");
+      const resetBtn = document.getElementById("reset-products-btn");
+
+      // Extract search query parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      const searchQuery = urlParams.get("search");
+
+      // Filter products based on query
+      let filteredProducts = PRODUCTS;
+      if (searchQuery) {
+        const queryLower = searchQuery.toLowerCase().trim();
+        filteredProducts = PRODUCTS.filter(p => 
+          p.name.toLowerCase().includes(queryLower) || 
+          p.description.toLowerCase().includes(queryLower)
+        );
+
+        // Update search inputs on page
+        const searchInputs = document.querySelectorAll('input[type="search"]');
+        searchInputs.forEach(input => input.value = searchQuery);
+
+        // Show search filter banner
+        if (searchFilterInfo && searchQueryValue) {
+          searchQueryValue.textContent = searchQuery;
+          searchFilterInfo.classList.remove("hidden");
+        }
+      }
+
+      // Render products in grid
+      const renderProducts = (items) => {
+        if (!productGrid) return;
+        productGrid.innerHTML = "";
+
+        if (items.length === 0) {
+          productGrid.classList.add("hidden");
+          if (noProductsState) noProductsState.classList.remove("hidden");
+          return;
+        }
+
+        productGrid.classList.remove("hidden");
+        if (noProductsState) noProductsState.classList.add("hidden");
+
+        // Read user's wishlist from localStorage (just simple local toggle)
+        let likedItems = {};
+        try {
+          likedItems = JSON.parse(localStorage.getItem("wishlist") || "{}");
+        } catch(e){}
+
+        items.forEach(product => {
+          const isLiked = !!likedItems[product.id];
+          const card = document.createElement("div");
+          card.className = "group overflow-hidden bg-card border border-border rounded-2xl hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col";
+          
+          card.innerHTML = `
+            <div class="relative overflow-hidden aspect-square bg-muted">
+              <button 
+                class="like-btn absolute top-3 right-3 z-10 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200 bg-white/80 backdrop-blur-sm hover:bg-white text-gray-600 shadow-sm ${isLiked ? 'opacity-100 text-red-500' : ''}"
+                data-id="${product.id}"
+                aria-label="Like product"
+              >
+                <i data-lucide="heart" class="h-4 w-4 ${isLiked ? 'fill-current' : ''}"></i>
+              </button>
+
+              <a href="product.html?id=${product.id}" class="block w-full h-full">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  onerror="this.src='images/NoImage.jpg'; this.onerror=null;"
+                />
+                <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <span class="bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-md">
+                    <i data-lucide="eye" class="h-4 w-4"></i>
+                    Quick View
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <a href="product.html?id=${product.id}" class="block">
+                  <h2 class="font-semibold text-foreground line-clamp-2 hover:text-primary transition-colors text-base leading-tight">
+                    ${product.name}
+                  </h2>
+                </a>
+                <p class="text-sm text-muted-foreground line-clamp-2">${product.description}</p>
+              </div>
+
+              <div class="space-y-3 mt-auto">
+                <span class="text-xl font-bold text-foreground block">
+                  $${product.price.toFixed(2)}
+                </span>
+                
+                <button
+                  class="add-to-cart-btn w-full bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2.5 rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 shadow-sm"
+                  data-id="${product.id}"
+                >
+                  <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          `;
+
+          productGrid.appendChild(card);
+        });
+
+        // Initialize newly added icons
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons({
+            node: productGrid
+          });
+        }
+
+        // Add Event Listeners for Wishlist (Like)
+        productGrid.querySelectorAll(".like-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const id = btn.getAttribute("data-id");
+            let list = {};
+            try {
+              list = JSON.parse(localStorage.getItem("wishlist") || "{}");
+            } catch(e){}
+
+            const icon = btn.querySelector("i");
+            if (list[id]) {
+              delete list[id];
+              btn.classList.remove("text-red-500");
+              if (icon) icon.classList.remove("fill-current");
+              showToast("Removed from wishlist", "info");
+            } else {
+              list[id] = true;
+              btn.classList.add("text-red-500");
+              if (icon) icon.classList.add("fill-current");
+              showToast("Added to wishlist", "success");
+            }
+            localStorage.setItem("wishlist", JSON.stringify(list));
+          });
+        });
+
+        // Add Event Listeners for Add to Cart
+        productGrid.querySelectorAll(".add-to-cart-btn").forEach(btn => {
+          btn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const id = parseInt(btn.getAttribute("data-id"));
+            const product = PRODUCTS.find(p => p.id === id);
+            if (!product) return;
+
+            btn.disabled = true;
+            const originalHTML = btn.innerHTML;
+
+            // Loading state
+            btn.innerHTML = `
+              <div class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+              <span>Adding...</span>
+            `;
+
+            // Wait 300ms
+            await new Promise(resolve => setTimeout(resolve, 300));
+
+            // Add to Cart
+            Cart.add(product, 1);
+
+            // Added state
+            btn.classList.remove("bg-primary", "hover:bg-primary/90", "text-primary-foreground");
+            btn.classList.add("bg-green-600", "text-white");
+            btn.innerHTML = `
+              <i data-lucide="check" class="h-4 w-4"></i>
+              <span>Added to Cart!</span>
+            `;
+            
+            if (typeof lucide !== "undefined") {
+              lucide.createIcons({ node: btn });
+            }
+
+            // Restore original state after 2 seconds
+            setTimeout(() => {
+              btn.disabled = false;
+              btn.classList.remove("bg-green-600", "text-white");
+              btn.classList.add("bg-primary", "hover:bg-primary/90", "text-primary-foreground");
+              btn.innerHTML = originalHTML;
+              if (typeof lucide !== "undefined") {
+                lucide.createIcons({ node: btn });
+              }
+            }, 2000);
+          });
+        });
+      };
+
+      // Clear search handler
+      const resetSearch = () => {
+        window.location.href = "index.html";
+      };
+
+      if (clearSearchBtn) clearSearchBtn.addEventListener("click", resetSearch);
+      if (resetBtn) resetBtn.addEventListener("click", resetSearch);
+
+      // Render initial products
+      renderProducts(filteredProducts);
+    });
+  </script>
+</body>
+</html>

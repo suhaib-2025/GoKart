@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | BloomShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background text-foreground antialiased flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="container mx-auto px-4 sm:px-6 py-4">
+      <div class="flex items-center justify-between">
+        
+        <!-- Logo and Nav -->
+        <div class="flex items-center space-x-8 lg:space-x-12">
+          <a class="text-2xl font-bold tracking-tight text-gray-900 hover:text-gray-700 transition-colors" href="index.html" aria-label="BloomShop Home">
+            BLOOM<span class="text-primary">SHOP</span>
+          </a>
+          <nav class="hidden md:flex items-center space-x-1" role="navigation" aria-label="Main navigation">
+            <a href="contact.html" class="relative py-2 px-4 rounded-lg text-sm font-medium bg-orange-100 shadow-md text-primary transition-all duration-200">
+              Contact
+            </a>
+          </nav>
+        </div>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden lg:flex flex-1 max-w-md mx-8">
+          <form class="relative w-full search-form">
+            <input
+              type="search"
+              placeholder="Search products..."
+              class="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all"
+              aria-label="Search products"
+            />
+            <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400"></i>
+          </form>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center space-x-2 sm:space-x-4">
+          <!-- Mobile Search Trigger -->
+          <button id="mobile-search-button" class="lg:hidden p-2 rounded-full hover:bg-gray-100 transition-colors" aria-label="Search">
+            <i data-lucide="search" class="h-5 w-5 text-gray-700"></i>
+          </button>
+
+          <!-- Mobile Menu Trigger -->
+          <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i id="mobile-menu-icon-open" data-lucide="menu" class="h-6 w-6 text-gray-700"></i>
+            <i id="mobile-menu-icon-close" data-lucide="x" class="h-6 w-6 text-gray-700 hidden"></i>
+          </button>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition-all duration-200 group" aria-label="Shopping cart">
+            <i data-lucide="shopping-cart" class="h-6 w-6 text-gray-700 group-hover:text-gray-900 transition-colors"></i>
+            <span class="cart-badge absolute -top-1 -right-1 bg-primary text-white text-xs font-bold rounded-full min-w-[20px] h-5 flex items-center justify-center px-1 hidden">0</span>
+          </a>
+
+          <!-- Auth (Desktop) -->
+          <div class="hidden sm:flex items-center space-x-2">
+            <button class="auth-button px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors">Sign In</button>
+            <button class="auth-button bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium rounded-lg hover:bg-primary/90 transition-all shadow-sm">Sign Up</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Search Form -->
+      <div id="mobile-search-container" class="lg:hidden mt-4 hidden animate-in slide-in-from-top duration-200">
+        <form class="relative search-form">
+          <input
+            type="search"
+            placeholder="Search products..."
+            class="w-full pl-10 pr-4 py-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+            aria-label="Search products"
+          />
+          <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400"></i>
+        </form>
+      </div>
+
+      <!-- Mobile Menu Nav -->
+      <nav id="mobile-menu" class="md:hidden mt-4 hidden animate-in slide-in-from-top duration-200" aria-label="Mobile navigation">
+        <div class="flex flex-col space-y-3 pb-4 border-b border-gray-200">
+          <a href="contact.html" class="text-sm font-medium py-2 px-3 rounded-lg text-primary bg-orange-100 transition-all">
+            Contact
+          </a>
+        </div>
+        <div class="flex flex-col space-y-3 pt-4 sm:hidden">
+          <button class="auth-button w-full border border-gray-300 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all">
+            Sign In
+          </button>
+          <button class="auth-button w-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium rounded-lg hover:bg-primary/90 transition-all">
+            Sign Up
+          </button>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    
+    <!-- Hero Banner -->
+    <section class="py-16 lg:py-24 bg-gradient-to-br from-primary/5 to-accent/5">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="mb-6 inline-block bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+            Get in Touch
+          </span>
+          <h1 class="text-4xl lg:text-6xl font-extrabold text-foreground mb-6 leading-tight">
+            We'd love to <span class="text-primary block lg:inline lg:ml-2">hear from you</span>
+          </h1>
+          <p class="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Have a question, suggestion, or just want to say hello? We're here to help and would love to hear from you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Forms Section -->
+    <section class="py-16 lg:py-24 container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-12">
+        
+        <!-- Contact Message Form (Left Column) -->
+        <div class="lg:col-span-2">
+          <div class="border border-border bg-card rounded-2xl p-6 sm:p-8 shadow-2xs space-y-6">
+            <div>
+              <h2 class="text-2xl font-bold text-foreground">Send us a message</h2>
+              <p class="text-muted-foreground mt-1 text-sm">Fill out the form below and we'll get back to you as soon as possible.</p>
+            </div>
+            
+            <form id="contact-form" class="space-y-6">
+              <div class="grid sm:grid-cols-2 gap-4">
+                
+                <!-- Name -->
+                <div class="space-y-2">
+                  <label htmlFor="name" class="text-sm font-medium text-foreground">
+                    Your Name
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    placeholder="John Doe"
+                    required
+                    class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-background"
+                  />
+                </div>
+
+                <!-- Email -->
+                <div class="space-y-2">
+                  <label htmlFor="email" class="text-sm font-medium text-foreground">
+                    Your Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    placeholder="john@example.com"
+                    required
+                    class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-background"
+                  />
+                </div>
+              </div>
+
+              <!-- Subject -->
+              <div class="space-y-2">
+                <label htmlFor="subject" class="text-sm font-medium text-foreground">
+                  Subject
+                </label>
+                <input
+                  id="subject"
+                  type="text"
+                  placeholder="How can we help you?"
+                  required
+                  class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-background"
+                />
+              </div>
+
+              <!-- Message -->
+              <div class="space-y-2">
+                <label htmlFor="message" class="text-sm font-medium text-foreground">
+                  Your Message
+                </label>
+                <textarea
+                  id="message"
+                  placeholder="Tell us more about your question or concern..."
+                  rows="6"
+                  required
+                  class="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-background resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                id="contact-submit-btn"
+                type="submit"
+                class="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-xl font-medium shadow-sm transition-all flex items-center justify-center gap-2"
+              >
+                <i data-lucide="send" class="h-4 w-4"></i>
+                <span>Send Message</span>
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Contact Information (Right Column) -->
+        <div class="space-y-8">
+          
+          <!-- Contact Cards -->
+          <div class="border border-border bg-card rounded-2xl p-6 shadow-2xs space-y-6">
+            <h2 class="text-xl font-bold">Contact Information</h2>
+            
+            <div class="space-y-6">
+              
+              <!-- Email -->
+              <div class="flex gap-4">
+                <div class="p-2 bg-primary/10 rounded-lg shrink-0 h-10 w-10 flex items-center justify-center text-primary">
+                  <i data-lucide="mail" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-foreground text-sm">Email Us</h3>
+                  <p class="text-sm text-muted-foreground mt-0.5">hello@bloomshop.com</p>
+                  <p class="text-sm text-muted-foreground">support@bloomshop.com</p>
+                  <p class="text-xs text-muted-foreground/80 mt-1">Send us an email anytime</p>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="flex gap-4">
+                <div class="p-2 bg-primary/10 rounded-lg shrink-0 h-10 w-10 flex items-center justify-center text-primary">
+                  <i data-lucide="phone" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-foreground text-sm">Call Us</h3>
+                  <p class="text-sm text-muted-foreground mt-0.5">+1 (555) 123-4567</p>
+                  <p class="text-sm text-muted-foreground">+1 (555) 987-6543</p>
+                  <p class="text-xs text-muted-foreground/80 mt-1">Mon-Fri from 8am to 5pm</p>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="flex gap-4">
+                <div class="p-2 bg-primary/10 rounded-lg shrink-0 h-10 w-10 flex items-center justify-center text-primary">
+                  <i data-lucide="map-pin" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-foreground text-sm">Visit Us</h3>
+                  <p class="text-sm text-muted-foreground mt-0.5">123 Fashion Street</p>
+                  <p class="text-sm text-muted-foreground">Style City, SC 12345</p>
+                  <p class="text-xs text-muted-foreground/80 mt-1">Come say hello at our office</p>
+                </div>
+              </div>
+
+              <!-- Working Hours -->
+              <div class="flex gap-4">
+                <div class="p-2 bg-primary/10 rounded-lg shrink-0 h-10 w-10 flex items-center justify-center text-primary">
+                  <i data-lucide="clock" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-foreground text-sm">Working Hours</h3>
+                  <p class="text-sm text-muted-foreground mt-0.5">Monday - Friday: 9am - 6pm</p>
+                  <p class="text-sm text-muted-foreground font-medium text-amber-600">Saturday: 10am - 4pm</p>
+                  <p class="text-sm text-red-500 font-semibold">Sunday: Closed</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Feature items -->
+          <div class="grid gap-4">
+            <div class="flex items-center gap-4 p-4 border border-border bg-card rounded-2xl">
+              <div class="p-2.5 bg-primary/10 rounded-xl text-primary">
+                <i data-lucide="headphones" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">24/7 Support</h4>
+                <p class="text-xs text-muted-foreground">Get help whenever you need it</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-4 border border-border bg-card rounded-2xl">
+              <div class="p-2.5 bg-primary/10 rounded-xl text-primary">
+                <i data-lucide="message-square" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Quick Response</h4>
+                <p class="text-xs text-muted-foreground">We reply within 2 hours</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-4 border border-border bg-card rounded-2xl">
+              <div class="p-2.5 bg-primary/10 rounded-xl text-primary">
+                <i data-lucide="shield" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Secure & Private</h4>
+                <p class="text-xs text-muted-foreground">Your information is safe with us</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-border mt-auto">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Newsletter -->
+      <div class="py-12 border-b border-border">
+        <div class="max-w-2xl mx-auto text-center">
+          <h3 class="text-2xl font-bold text-foreground mb-4">Stay in the loop</h3>
+          <p class="text-muted-foreground mb-6">Subscribe to our newsletter for exclusive offers, new arrivals, and style inspiration.</p>
+          <form class="newsletter-form flex max-w-md mx-auto gap-2">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="flex-1 px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-background"
+              required
+            />
+            <button type="submit" class="bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg flex items-center justify-center transition-all shadow-sm">
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              <span class="sr-only">Subscribe</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+          <div class="lg:col-span-2">
+            <a class="text-2xl font-bold tracking-tight text-gray-900 hover:text-gray-700 transition-colors" href="index.html">
+              BLOOM<span class="text-primary">SHOP</span>
+            </a>
+            <p class="text-muted-foreground mb-6 max-w-sm mt-3">
+              Discover unique products that inspire your lifestyle. Quality craftsmanship meets modern design.
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-sm text-muted-foreground">
+                <i data-lucide="map-pin" class="h-4 w-4 text-primary"></i>
+                <span>123 Fashion Street, Style City, SC 12345</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-muted-foreground">
+                <i data-lucide="phone" class="h-4 w-4 text-primary"></i>
+                <span>+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-muted-foreground">
+                <i data-lucide="mail" class="h-4 w-4 text-primary"></i>
+                <span>hello@bloomshop.com</span>
+              </div>
+            </div>
+            <div class="flex gap-3 mt-6">
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="twitter" class="h-4 w-4"></i></a>
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+              <a href="#" class="h-10 w-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><i data-lucide="github" class="h-4 w-4"></i></a>
+            </div>
+          </div>
+
+          <!-- Col 2 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Shop</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">All Products</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">New Arrivals</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Sale</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Featured</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Customer Care</h4>
+            <ul class="space-y-3">
+              <li><a href="contact.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact Us</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Help Center</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Shipping Info</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Returns & Exchanges</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Company</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">About Us</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Careers</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Press</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 5 -->
+          <div>
+            <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Legal</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Terms & Conditions</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Cookie Policy</a></li>
+              <li><a href="index.html" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Accessibility</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="py-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>© 2025 BloomShop™. Made with</span>
+            <i data-lucide="heart" class="h-4 w-4 text-red-500 fill-current"></i>
+            <span>All Rights Reserved.</span>
+          </div>
+          <p class="text-sm text-muted-foreground mt-1">Developed by <a href="https://github.com/bloomtpl" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-primary transition-colors">Bloomtpl</a> • Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-primary transition-colors">ThemeWagon</a></p>
+        </div>
+        <div class="flex items-center gap-6 text-sm">
+          <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
+          <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Terms</a>
+          <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Cookies</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("contact-form");
+      const submitBtn = document.getElementById("contact-submit-btn");
+
+      if (form && submitBtn) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          
+          submitBtn.disabled = true;
+          const originalHTML = submitBtn.innerHTML;
+
+          // Spinner state
+          submitBtn.innerHTML = `
+            <div class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+            <span>Sending...</span>
+          `;
+
+          // Wait 1 second (mock api latency)
+          await new Promise(resolve => setTimeout(resolve, 1000));
+
+          // Success state
+          submitBtn.classList.remove("bg-primary", "hover:bg-primary/90", "text-primary-foreground");
+          submitBtn.classList.add("bg-green-600", "text-white");
+          submitBtn.innerHTML = `
+            <i data-lucide="check-circle" class="h-4 w-4"></i>
+            <span>Message Sent!</span>
+          `;
+          
+          if (typeof lucide !== "undefined") {
+            lucide.createIcons({ node: submitBtn });
+          }
+
+          showToast("Your message was sent successfully!", "success");
+
+          // Reset Form values
+          form.reset();
+
+          // Restore original state
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("bg-green-600", "text-white");
+            submitBtn.classList.add("bg-primary", "hover:bg-primary/90", "text-primary-foreground");
+            submitBtn.innerHTML = originalHTML;
+            if (typeof lucide !== "undefined") {
+              lucide.createIcons({ node: submitBtn });
+            }
+          }, 3000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
